@@ -5,4 +5,7 @@ public class PacientAltres extends Pacient{
         super(nom, edat, teAllergia);
         this.explicacio = explicacio;
     }
+
+
+    
 }
