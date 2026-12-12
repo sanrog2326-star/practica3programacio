@@ -14,17 +14,11 @@ public class UsaUrgencies {
                 false, "Mal de cap");
     public static void main(String[] args) {
     
-        validacioConstructors();
+        
         validacioAfegirPacient(llista);
         validacioAssignarGrauUrgencia(llista);
         validacioIncrementarGrauUrgencia(llista);
-    }
-
-    private static void validacioConstructors(){
-        
-        System.out.println("----------------------------------------------------------------------------------------------");
-		System.out.println("\n\nValidar constructors\n");
-
+        validacioTreurePacientMesUrgent(llista);
     }
 
     private static void validacioAfegirPacient(LlistaPacients llista){
@@ -68,5 +62,16 @@ public class UsaUrgencies {
         System.out.println("Grau d'urgència del pacient 1: " + p1.getGrauUrgencia());
         System.out.println("Grau d'urgència del pacient 4: " + p4.getGrauUrgencia());
         System.out.println("Grau d'urgència del pacient 2: " + p2.getGrauUrgencia());
+    }
+
+    private static void validacioTreurePacientMesUrgent(LlistaPacients llista){
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println("\n\nValidar treurePacientMesUrgent\n");
+        Pacient pacientUrgent = llista.treurePacientMesUrgent();
+        if (pacientUrgent != null) {
+            System.out.println("S'ha tret el pacient amb grau d'urgència més alt: " + pacientUrgent);
+        } else {
+            System.out.println("La llista està buida, no s'ha pogut treure cap pacient.");
+        }
     }
 }

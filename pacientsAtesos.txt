@@ -1,0 +1,3 @@
+------------------------
+Ginecologia: Codi: 1 Nom: Anna Edat: 30 Alergia: false Grau urgencia: 0.5 Primer fill: false Diabetis gestacional: true
+------------------------
