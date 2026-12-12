@@ -1,21 +1,35 @@
 public class UsaUrgencies {
-
-    public static void main(String[] args) {
-
-        LlistaPacients llista = new LlistaPacients();
-
-        // Creem els pacients
-        Pacient p1 = new Ginecologia(1, "Anna", 30,
+    static LlistaPacients llista = new LlistaPacients();
+    // Creem els pacients
+    static Pacient p1 = new Ginecologia(1, "Anna", 30,
                 false, false, true);
 
-        Pacient p2 = new Traumatologia(2, "Marc", 66,
+    static Pacient p2 = new Traumatologia(2, "Marc", 66,
                 true, "Brac");
 
-        Pacient p3 = new Cardiologia(3, "Joan", 50,
+    static Pacient p3 = new Cardiologia(3, "Joan", 50,
                 false, 22);
 
-        Pacient p4 = new Altres(4, "Maria", 25,
+    static Pacient p4 = new Altres(4, "Maria", 25,
                 false, "Mal de cap");
+    public static void main(String[] args) {
+    
+        validacioConstructors();
+        validacioAfegirPacient(llista);
+        validacioAssignarGrauUrgencia(llista);
+        validacioIncrementarGrauUrgencia(llista);
+    }
+
+    private static void validacioConstructors(){
+        
+        System.out.println("----------------------------------------------------------------------------------------------");
+		System.out.println("\n\nValidar constructors\n");
+
+    }
+
+    private static void validacioAfegirPacient(LlistaPacients llista){
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println("\n\nValidar afegir pacient\n");
 
         // Afegim els pacients a la llista
         try {
@@ -27,8 +41,32 @@ public class UsaUrgencies {
         } catch (SalaPlena exc) {
             System.out.println(exc.toString());
         }
-
-        // Mostrem la llista
+         // Mostrem la llista
         System.out.println(llista);
+
+    }
+
+    private static void validacioAssignarGrauUrgencia(LlistaPacients llista){
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println("\n\nValidar assignarGrauUrgencia\n");
+        p3.assignarGrauUrgencia();
+        p1.assignarGrauUrgencia();
+        p4.assignarGrauUrgencia();
+        p2.assignarGrauUrgencia();
+        System.out.println("Grau d'urgència del pacient 3: " + p3.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 1: " + p1.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 4: " + p4.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 2: " + p2.getGrauUrgencia());
+
+    }
+
+    private static void validacioIncrementarGrauUrgencia(LlistaPacients llista){
+        System.out.println("----------------------------------------------------------------------------------------------");
+        System.out.println("\n\nValidar incrementarGrauUrgencia\n");
+        llista.incrementarGrauUrgencia(1.5);
+        System.out.println("Grau d'urgència del pacient 3: " + p3.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 1: " + p1.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 4: " + p4.getGrauUrgencia());
+        System.out.println("Grau d'urgència del pacient 2: " + p2.getGrauUrgencia());
     }
 }
