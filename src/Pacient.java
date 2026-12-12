@@ -1,4 +1,6 @@
-public abstract class Pacient {
+import java.io.Serializable;
+
+public abstract class Pacient implements Serializable {
 
     private int codi;
     private String nom;

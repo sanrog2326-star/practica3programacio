@@ -1,6 +1,10 @@
 import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 public class LlistaPacients {
 
@@ -116,6 +120,60 @@ public class LlistaPacients {
                 }
                 return pacientUrgent;
             }
+    }
+
+    /**
+     * Guarda tots els pacients de la llista en un fitxer serialitzat.
+     * @param nomFitxer nom del fitxer on es guardaran els pacients
+     * @throws IOException si hi ha algun error en escriure el fitxer
+     */
+    public void guardarPacients(String nomFitxer) throws IOException {
+
+        try (ObjectOutputStream sortida =
+                new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+
+            sortida.writeInt(nElem);
+
+            for (int i = 0; i < nElem; i++) {
+                sortida.writeObject(llista[i]);
+            }
+        }
+    }
+    
+    /**
+    * Carrega els pacients d'un fitxer serialitzat.
+    * Substitueix el contingut actual de la llista.
+    * @param nomFitxer nom del fitxer d'on es carregaran els pacients
+    * @throws IOException si hi ha algun error en llegir el fitxer
+    * @throws ClassNotFoundException si no es troba la classe d'un objecte
+    */
+    public void carregarPacients(String nomFitxer)
+            throws IOException, ClassNotFoundException {
+
+        try (ObjectInputStream entrada =
+                new ObjectInputStream(new FileInputStream(nomFitxer))) {
+
+            int quantitat = entrada.readInt();
+
+            if (quantitat < 0 || quantitat > MAX_PACIENTS) {
+                throw new IOException("Nombre de pacients no vàlid.");
+            }
+
+            Pacient[] novaLlista = new Pacient[MAX_PACIENTS];
+
+            for (int i = 0; i < quantitat; i++) {
+                Object objecte = entrada.readObject();
+
+                if (!(objecte instanceof Pacient)) {
+                    throw new IOException("El fitxer conté un objecte que no és un pacient.");
+                }
+
+                novaLlista[i] = (Pacient) objecte;
+            }
+
+            llista = novaLlista;
+            nElem = quantitat;
+        }
     }
 
     /** @return dades de tots els pacients de la llista */
