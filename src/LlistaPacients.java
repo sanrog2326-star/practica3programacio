@@ -366,7 +366,23 @@ public class LlistaPacients {
 
         return maxim;
     }
-    
 
+    /**
+     * Comptem el nombre de pacients amb al·lergies
+     * @return nombre de pacients amb al·lergies
+     */
 
+    public int comptarPacientsAlergies() {
+
+        int comptador = 0;
+
+        for (int i = 0; i < nElem; i++) {
+
+            if (llista[i].getAlergia()) {
+                comptador++;
+            }
+        }
+
+        return comptador;
+    }
 }
