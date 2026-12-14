@@ -152,8 +152,9 @@ public class LlistaPacients {
     public void carregarPacients(String nomFitxer)
             throws IOException, ClassNotFoundException {
 
-        try (ObjectInputStream entrada =
-                new ObjectInputStream(new FileInputStream(nomFitxer))) {
+        try{
+             ObjectInputStream entrada =
+                new ObjectInputStream(new FileInputStream(nomFitxer)); 
 
             int quantitat = entrada.readInt();
 
@@ -175,6 +176,10 @@ public class LlistaPacients {
 
             llista = novaLlista;
             nElem = quantitat;
+        } catch (IOException e) {
+            throw new IOException("Error en llegir el fitxer: " + e.getMessage());
+        } catch (ClassNotFoundException e) {
+            throw new ClassNotFoundException("No es troba la classe d'un objecte: " + e.getMessage());
         }
     }
 
@@ -288,7 +293,7 @@ public class LlistaPacients {
         return resultat;
     }
 
-    
+   //MENÚ de CONSULTES 
     /**
      * Consulta 1: Compta els pacients d'una especialitat.
      * @param especialitat especialitat que volem consultar
@@ -389,5 +394,11 @@ public class LlistaPacients {
     /**
      * Consulta 4: Comptar dones que tenen diabetis gestional
      * @return nombre de dones amb diabetis gestional
+     */
+
+    /**
+     * Consulta 5:Comptar pacients de cardiologia amb  més de X minuts de símptomes
+     * @param x nombre de minuts
+     * @return nombre de pacients amb més de X minuts de símptomes
      */
 }

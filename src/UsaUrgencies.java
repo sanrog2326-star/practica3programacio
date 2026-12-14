@@ -331,9 +331,9 @@ public class UsaUrgencies {
 
                 case 3:
                     System.out.println("Pacients amb al·lèrgies: "
-                            + llista.comptarAlergies());
+                            + llista.comptarPacientsAlergies());
                     break;
-
+                /*
                 case 4:
                     System.out.println("Dones amb diabetis gestacional: "
                             + llista.comptarDiabetisGestacional());
@@ -346,7 +346,7 @@ public class UsaUrgencies {
                     System.out.println("Pacients de cardiologia: "
                             + llista.comptarCardiologiaMesMinuts(minuts));
                     break;
-
+                */
                 case 0:
                     System.out.println("Tornant al menú principal...");
                     break;
