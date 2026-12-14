@@ -290,7 +290,7 @@ public class LlistaPacients {
 
     
     /**
-     * Compta els pacients d'una especialitat.
+     * Consulta 1: Compta els pacients d'una especialitat.
      * @param especialitat especialitat que volem consultar
      * @return nombre de pacients
      */
@@ -326,7 +326,7 @@ public class LlistaPacients {
     }
     
     /**
-     * Busca el grau d'urgència més alt d'una especialitat.
+     * Consulta 2: Busca el grau d'urgència més alt d'una especialitat.
      * @param especialitat especialitat que volem consultar
      * @return grau més alt o -1 si no hi ha pacients
      */
@@ -368,7 +368,7 @@ public class LlistaPacients {
     }
 
     /**
-     * Comptem el nombre de pacients amb al·lergies
+     * Consulta 3: Comptem el nombre de pacients amb al·lergies
      * @return nombre de pacients amb al·lergies
      */
 
@@ -385,4 +385,9 @@ public class LlistaPacients {
 
         return comptador;
     }
+
+    /**
+     * Consulta 4: Comptar dones que tenen diabetis gestional
+     * @return nombre de dones amb diabetis gestional
+     */
 }
