@@ -17,6 +17,10 @@ public class Cardiologia extends Pacient {
         this.minutsSimptomes = minutsSimptomes;
     }
 
+    public int getMinutsSimptomes() {
+        return minutsSimptomes;
+    }
+
     /** @return grau d'urgencia calculat */
     @Override
     public double calcularGrauUrgencia() {

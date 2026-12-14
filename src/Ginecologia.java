@@ -21,6 +21,10 @@ public class Ginecologia extends Pacient {
         this.diabetisGestacional = diabetisGestacional;
     }
 
+    public boolean getDiabetisGestacional() {
+        return diabetisGestacional;
+    }
+
     /** @return grau d'urgencia calculat */
     @Override
     public double calcularGrauUrgencia() {

@@ -5,6 +5,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.BufferedReader;
+import java.io.FileReader;
 
 public class LlistaPacients {
 
@@ -176,6 +178,104 @@ public class LlistaPacients {
         }
     }
 
+
+    /**
+     * Carrega pacients des d'un fitxer de text.
+     * Cada línia conté les dades d'un pacient separades per punt i coma.
+     * @param nomFitxer nom del fitxer
+     * @throws IOException si hi ha errors de lectura o de format
+     * @throws SalaPlena si la sala s'omple
+     */
+
+    public void carregarPacientsText(String nomFitxer)
+            throws IOException, SalaPlena {
+
+        try (BufferedReader lector =
+                new BufferedReader(new FileReader(nomFitxer))) {
+
+            String linia;
+
+            while ((linia = lector.readLine()) != null) {
+
+                String[] dades = linia.split(";", -1);
+
+                try {
+                    Pacient p;
+
+                    switch (dades[0]) {
+
+                        case "G":
+                            if (dades.length != 7) {
+                                throw new IllegalArgumentException();
+                            }
+
+                            p = new Ginecologia(
+                                Integer.parseInt(dades[1]),
+                                dades[2],
+                                Integer.parseInt(dades[3]),
+                                Boolean.parseBoolean(dades[4]),
+                                Boolean.parseBoolean(dades[5]),
+                                Boolean.parseBoolean(dades[6])
+                            );
+                            break;
+
+                        case "T":
+                            if (dades.length != 6) {
+                                throw new IllegalArgumentException();
+                            }
+
+                            p = new Traumatologia(
+                                Integer.parseInt(dades[1]),
+                                dades[2],
+                                Integer.parseInt(dades[3]),
+                                Boolean.parseBoolean(dades[4]),
+                                dades[5]
+                            );
+                            break;
+
+                        case "C":
+                            if (dades.length != 6) {
+                                throw new IllegalArgumentException();
+                            }
+
+                            p = new Cardiologia(
+                                Integer.parseInt(dades[1]),
+                                dades[2],
+                                Integer.parseInt(dades[3]),
+                                Boolean.parseBoolean(dades[4]),
+                                Integer.parseInt(dades[5])
+                            );
+                            break;
+
+                        case "A":
+                            if (dades.length != 6) {
+                                throw new IllegalArgumentException();
+                            }
+
+                            p = new Altres(
+                                Integer.parseInt(dades[1]),
+                                dades[2],
+                                Integer.parseInt(dades[3]),
+                                Boolean.parseBoolean(dades[4]),
+                                dades[5]
+                            );
+                            break;
+
+                        default:
+                            throw new IllegalArgumentException();
+                    }
+
+                    afegir(p);
+
+                } catch (IllegalArgumentException e) {
+                    throw new IOException(
+                        "Format incorrecte en aquesta línia: " + linia
+                    );
+                }
+            }
+        }
+    }
+    
     /** @return dades de tots els pacients de la llista */
     @Override
     public String toString() {
@@ -187,4 +287,86 @@ public class LlistaPacients {
 
         return resultat;
     }
+
+    
+    /**
+     * Compta els pacients d'una especialitat.
+     * @param especialitat especialitat que volem consultar
+     * @return nombre de pacients
+     */
+
+    public int comptarEspecialitat(String especialitat) {
+
+        int comptador = 0;
+
+        for (int i = 0; i < nElem; i++) {
+
+            if (especialitat.equalsIgnoreCase("Ginecologia")
+                    && llista[i] instanceof Ginecologia) {
+                comptador++;
+            }
+
+            if (especialitat.equalsIgnoreCase("Traumatologia")
+                    && llista[i] instanceof Traumatologia) {
+                comptador++;
+            }
+
+            if (especialitat.equalsIgnoreCase("Cardiologia")
+                    && llista[i] instanceof Cardiologia) {
+                comptador++;
+            }
+
+            if (especialitat.equalsIgnoreCase("Altres")
+                    && llista[i] instanceof Altres) {
+                comptador++;
+            }
+        }
+
+        return comptador;
+    }
+    
+    /**
+     * Busca el grau d'urgència més alt d'una especialitat.
+     * @param especialitat especialitat que volem consultar
+     * @return grau més alt o -1 si no hi ha pacients
+     */
+    public double grauMaximEspecialitat(String especialitat) {
+
+        double maxim = -1;
+
+        for (int i = 0; i < nElem; i++) {
+
+            boolean coincideix = false;
+
+            if (especialitat.equalsIgnoreCase("Ginecologia")
+                    && llista[i] instanceof Ginecologia) {
+                coincideix = true;
+            }
+
+            if (especialitat.equalsIgnoreCase("Traumatologia")
+                    && llista[i] instanceof Traumatologia) {
+                coincideix = true;
+            }
+
+            if (especialitat.equalsIgnoreCase("Cardiologia")
+                    && llista[i] instanceof Cardiologia) {
+                coincideix = true;
+            }
+
+            if (especialitat.equalsIgnoreCase("Altres")
+                    && llista[i] instanceof Altres) {
+                coincideix = true;
+            }
+
+            if (coincideix
+                    && llista[i].getGrauUrgencia() > maxim) {
+                maxim = llista[i].getGrauUrgencia();
+            }
+        }
+
+        return maxim;
+    }
+    
+
+
 }
