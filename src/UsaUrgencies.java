@@ -12,9 +12,9 @@ public class UsaUrgencies {
         int opcio;
 
         do {
-            System.out.println("\n==================================");
-            System.out.println(" GESTIÓ DE LA SALA D'URGÈNCIES");
-            System.out.println("==================================");
+            System.out.println("\n___________________________________________________________");
+            System.out.println(" GESTIÓ de la SALA d'URGÈNCIES");
+            System.out.println("___________________________________________________________");
             System.out.println("1. Afegir pacient");
             System.out.println("2. Assignar grau d'urgència");
             System.out.println("3. Incrementar grau d'urgència");
@@ -279,7 +279,7 @@ public class UsaUrgencies {
         int opcio;
 
         do {
-            System.out.println("\n========== CONSULTES ==========");
+            System.out.println("\n---------------- CONSULTES -----------------");
             System.out.println("1. Comptar pacients d'una especialitat");
             System.out.println("2. Grau d'urgència màxim d'una especialitat");
             System.out.println("3. Comptar pacients amb al·lèrgies");
