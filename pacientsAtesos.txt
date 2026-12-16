@@ -1,3 +1,6 @@
 ------------------------
 Ginecologia: Codi: 1 Nom: Anna Edat: 30 Alergia: false Grau urgencia: 0.5 Primer fill: false Diabetis gestacional: true
 ------------------------
+------------------------
+Traumatologia: Codi: 2 Nom: Marc Edat: 66 Alergia: true Grau urgencia: 4.3 Zona lesio: Braç
+------------------------

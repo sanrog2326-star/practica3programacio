@@ -129,19 +129,27 @@ public class LlistaPacients {
      * @param nomFitxer nom del fitxer on es guardaran els pacients
      * @throws IOException si hi ha algun error en escriure el fitxer
      */
-    public void guardarPacients(String nomFitxer) throws IOException {
+    public void guardarPacients(String nomFitxer) {
 
-        try (ObjectOutputStream sortida =
-                new ObjectOutputStream(new FileOutputStream(nomFitxer))) {
+        try {
+            ObjectOutputStream sortida =
+                new ObjectOutputStream(new FileOutputStream(nomFitxer));
 
             sortida.writeInt(nElem);
 
             for (int i = 0; i < nElem; i++) {
                 sortida.writeObject(llista[i]);
             }
+
+            sortida.close();
+
+            System.out.println("Pacients guardats correctament.");
+
+        } catch (IOException e) {
+            System.out.println("Error en guardar els pacients.");
         }
     }
-    
+     
     /**
     * Carrega els pacients d'un fitxer serialitzat.
     * Substitueix el contingut actual de la llista.
@@ -149,37 +157,38 @@ public class LlistaPacients {
     * @throws IOException si hi ha algun error en llegir el fitxer
     * @throws ClassNotFoundException si no es troba la classe d'un objecte
     */
-    public void carregarPacients(String nomFitxer)
-            throws IOException, ClassNotFoundException {
+   public void carregarPacients(String nomFitxer) {
 
-        try{
-             ObjectInputStream entrada =
-                new ObjectInputStream(new FileInputStream(nomFitxer)); 
+        try {
+            ObjectInputStream entrada =
+                new ObjectInputStream(new FileInputStream(nomFitxer));
 
             int quantitat = entrada.readInt();
 
             if (quantitat < 0 || quantitat > MAX_PACIENTS) {
-                throw new IOException("Nombre de pacients no vàlid.");
+                System.out.println("Nombre de pacients no vàlid.");
+                entrada.close();
+                return;
             }
 
             Pacient[] novaLlista = new Pacient[MAX_PACIENTS];
 
             for (int i = 0; i < quantitat; i++) {
-                Object objecte = entrada.readObject();
-
-                if (!(objecte instanceof Pacient)) {
-                    throw new IOException("El fitxer conté un objecte que no és un pacient.");
-                }
-
-                novaLlista[i] = (Pacient) objecte;
+                novaLlista[i] = (Pacient) entrada.readObject();
             }
 
             llista = novaLlista;
             nElem = quantitat;
+
+            entrada.close();
+
+            System.out.println("Pacients carregats correctament.");
+
         } catch (IOException e) {
-            throw new IOException("Error en llegir el fitxer: " + e.getMessage());
+            System.out.println("Error en llegir el fitxer.");
+
         } catch (ClassNotFoundException e) {
-            throw new ClassNotFoundException("No es troba la classe d'un objecte: " + e.getMessage());
+            System.out.println("No s'ha trobat la classe del pacient.");
         }
     }
 
@@ -192,92 +201,81 @@ public class LlistaPacients {
      * @throws SalaPlena si la sala s'omple
      */
 
-    public void carregarPacientsText(String nomFitxer)
-            throws IOException, SalaPlena {
+    public void carregarPacientsText(String nomFitxer) {
 
-        try (BufferedReader lector =
-                new BufferedReader(new FileReader(nomFitxer))) {
+        try {
+            BufferedReader lector =
+                new BufferedReader(new FileReader(nomFitxer));
 
             String linia;
 
             while ((linia = lector.readLine()) != null) {
 
-                String[] dades = linia.split(";", -1);
+                String[] dades = linia.split(";");
 
-                try {
-                    Pacient p;
+                Pacient p = null;
 
-                    switch (dades[0]) {
+                switch (dades[0]) {
 
-                        case "G":
-                            if (dades.length != 7) {
-                                throw new IllegalArgumentException();
-                            }
+                    case "G":
+                        p = new Ginecologia(
+                            Integer.parseInt(dades[1]),
+                            dades[2],
+                            Integer.parseInt(dades[3]),
+                            Boolean.parseBoolean(dades[4]),
+                            Boolean.parseBoolean(dades[5]),
+                            Boolean.parseBoolean(dades[6])
+                        );
+                        break;
 
-                            p = new Ginecologia(
-                                Integer.parseInt(dades[1]),
-                                dades[2],
-                                Integer.parseInt(dades[3]),
-                                Boolean.parseBoolean(dades[4]),
-                                Boolean.parseBoolean(dades[5]),
-                                Boolean.parseBoolean(dades[6])
-                            );
-                            break;
+                    case "T":
+                        p = new Traumatologia(
+                            Integer.parseInt(dades[1]),
+                            dades[2],
+                            Integer.parseInt(dades[3]),
+                            Boolean.parseBoolean(dades[4]),
+                            dades[5]
+                        );
+                        break;
 
-                        case "T":
-                            if (dades.length != 6) {
-                                throw new IllegalArgumentException();
-                            }
+                    case "C":
+                        p = new Cardiologia(
+                            Integer.parseInt(dades[1]),
+                            dades[2],
+                            Integer.parseInt(dades[3]),
+                            Boolean.parseBoolean(dades[4]),
+                            Integer.parseInt(dades[5])
+                        );
+                        break;
 
-                            p = new Traumatologia(
-                                Integer.parseInt(dades[1]),
-                                dades[2],
-                                Integer.parseInt(dades[3]),
-                                Boolean.parseBoolean(dades[4]),
-                                dades[5]
-                            );
-                            break;
+                    case "A":
+                        p = new Altres(
+                            Integer.parseInt(dades[1]),
+                            dades[2],
+                            Integer.parseInt(dades[3]),
+                            Boolean.parseBoolean(dades[4]),
+                            dades[5]
+                        );
+                        break;
+                }
 
-                        case "C":
-                            if (dades.length != 6) {
-                                throw new IllegalArgumentException();
-                            }
-
-                            p = new Cardiologia(
-                                Integer.parseInt(dades[1]),
-                                dades[2],
-                                Integer.parseInt(dades[3]),
-                                Boolean.parseBoolean(dades[4]),
-                                Integer.parseInt(dades[5])
-                            );
-                            break;
-
-                        case "A":
-                            if (dades.length != 6) {
-                                throw new IllegalArgumentException();
-                            }
-
-                            p = new Altres(
-                                Integer.parseInt(dades[1]),
-                                dades[2],
-                                Integer.parseInt(dades[3]),
-                                Boolean.parseBoolean(dades[4]),
-                                dades[5]
-                            );
-                            break;
-
-                        default:
-                            throw new IllegalArgumentException();
-                    }
-
+                if (p != null) {
                     afegir(p);
-
-                } catch (IllegalArgumentException e) {
-                    throw new IOException(
-                        "Format incorrecte en aquesta línia: " + linia
-                    );
                 }
             }
+
+            lector.close();
+
+            System.out.println("Pacients carregats correctament.");
+
+        } catch (IOException e) {
+            System.out.println("Error en llegir el fitxer.");
+
+        } catch (SalaPlena e) {
+            System.out.println("La sala està plena.");
+
+        } catch (NumberFormatException e) {
+            System.out.println("Error en el format de les dades.");
         }
     }
     
@@ -395,10 +393,45 @@ public class LlistaPacients {
      * Consulta 4: Comptar dones que tenen diabetis gestional
      * @return nombre de dones amb diabetis gestional
      */
+    public int comptarDiabetisGestacional() {
 
+        int comptador = 0;
+
+        for (int i = 0; i < nElem; i++) {
+
+            if (llista[i] instanceof Ginecologia) {
+
+                Ginecologia p = (Ginecologia) llista[i];
+
+                if (p.getDiabetisGestacional()) {
+                    comptador++;
+                }
+            }
+        }
+
+        return comptador;
+    }
     /**
      * Consulta 5:Comptar pacients de cardiologia amb  més de X minuts de símptomes
      * @param x nombre de minuts
      * @return nombre de pacients amb més de X minuts de símptomes
      */
+    public int comptarCardiologiaMesMinuts(int minuts) {
+
+        int comptador = 0;
+
+        for (int i = 0; i < nElem; i++) {
+
+            if (llista[i] instanceof Cardiologia) {
+
+                Cardiologia p = (Cardiologia) llista[i];
+
+                if (p.getMinutsSimptomes() > minuts) {
+                    comptador++;
+                }
+            }
+        }
+
+        return comptador;
+    }
 }

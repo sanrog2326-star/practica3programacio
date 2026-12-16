@@ -24,6 +24,7 @@ public class UsaUrgencies {
             System.out.println("7. Carregar pacients des de fitxer de text");
             System.out.println("8. Mostrar tots els pacients");
             System.out.println("9. Fer consultes");
+            System.out.println("10. Fer joc de proves");
             System.out.println("0. Sortir");
             System.out.print("Escull una opció: ");
 
@@ -66,7 +67,9 @@ public class UsaUrgencies {
                 case 9:
                     menuConsultes(llista);
                     break;
-
+                case 10:
+                    jocdeProves(llista);
+                    break;
                 case 0:
                     System.out.println("Sortint del programa...");
                     break;
@@ -247,13 +250,7 @@ public class UsaUrgencies {
      * Guarda tots els pacients en un fitxer serialitzat.
      */
     private static void guardarPacients(LlistaPacients llista) {
-
-        try {
-            llista.guardarPacients("pacients.dat");
-            System.out.println("Pacients guardats correctament.");
-        } catch (IOException e) {
-            System.out.println("Error en guardar els pacients.");
-        }
+        llista.guardarPacients("pacients.dat");
     }
 
     /**
@@ -261,13 +258,8 @@ public class UsaUrgencies {
      */
     private static void carregarPacients(LlistaPacients llista) {
 
-        try {
-            llista.carregarPacients("pacients.dat");
-            System.out.println("Pacients carregats correctament.");
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Error en carregar els pacients: "
-                    + e.getMessage());
-        }
+        llista.carregarPacients("pacients.dat");
+
     }
 
     /**
@@ -278,17 +270,9 @@ public class UsaUrgencies {
         System.out.print("Nom del fitxer: ");
         String nomFitxer = teclat.nextLine();
 
-        try {
-            llista.carregarPacientsText(nomFitxer);
-            System.out.println("Pacients carregats correctament.");
-        } catch (IOException e) {
-            System.out.println("Error en llegir el fitxer: "
-                    + e.getMessage());
-        } catch (SalaPlena e) {
-            System.out.println(e.getMessage());
-        }
-    }
+        llista.carregarPacientsText(nomFitxer);
 
+    }
    
     private static void menuConsultes(LlistaPacients llista) {
 
@@ -333,7 +317,7 @@ public class UsaUrgencies {
                     System.out.println("Pacients amb al·lèrgies: "
                             + llista.comptarPacientsAlergies());
                     break;
-                /*
+                
                 case 4:
                     System.out.println("Dones amb diabetis gestacional: "
                             + llista.comptarDiabetisGestacional());
@@ -346,7 +330,7 @@ public class UsaUrgencies {
                     System.out.println("Pacients de cardiologia: "
                             + llista.comptarCardiologiaMesMinuts(minuts));
                     break;
-                */
+                
                 case 0:
                     System.out.println("Tornant al menú principal...");
                     break;
@@ -356,5 +340,119 @@ public class UsaUrgencies {
             }
 
         } while (opcio != 0);
+    }
+
+    private static void jocdeProves(LlistaPacients llista) {
+        System.out.println("JOC DE PROVES:");
+        //Llista de pacients de prova
+        LlistaPacients prova = new LlistaPacients();
+
+        // 1. Mètode afegir()
+        System.out.println("\n1.AFEGIR PACIENTS");
+
+        try {
+            prova.afegir(new Ginecologia(1, "Anna", 30,
+                    false, true, true));
+
+            prova.afegir(new Traumatologia(2, "Marc", 66,
+                    true, "Braç"));
+
+            prova.afegir(new Cardiologia(3, "Joan", 50,
+                    false, 22));
+
+            prova.afegir(new Altres(4, "Maria", 25,
+                    false, "Mal de cap"));
+
+            System.out.println("Pacients afegits .");
+
+        } catch (SalaPlena e) {
+            System.out.println("Error: sala plena.");
+        }
+
+        System.out.println(prova);
+
+        // 2. assignarGrauUrgencia()
+        System.out.println("\n2.ASSIGNAR GRAU D'URGÈNCIA");
+
+        System.out.println("Pacient 1: "
+                + prova.assignarGrauUrgencia(1));
+
+        System.out.println("Pacient 2: "
+                + prova.assignarGrauUrgencia(2));
+
+        System.out.println("Pacient 3: "
+                + prova.assignarGrauUrgencia(3));
+
+        System.out.println("Pacient 4: "
+                + prova.assignarGrauUrgencia(4));
+
+        System.out.println("Pacient inexistent: "
+                + prova.assignarGrauUrgencia(99));
+
+        // 3. incrementarGrauUrgencia()
+        System.out.println("\n3.PROVA INCREMENTAR GRAU D'URGÈNCIA");
+
+        prova.incrementarGrauUrgencia(1.0);
+
+        System.out.println("Llista després d'incrementar 1 punt:");
+        System.out.println(prova);
+
+        try {
+            prova.incrementarGrauUrgencia(-1);
+        } catch (IllegalArgumentException e) {
+            System.out.println("ERROR: No acceptaincrement negatiu.");
+        }
+
+        // 4. CONSULTES
+        System.out.println("\n4.PROVA DE LES CONSULTES");
+
+        System.out.println("Pacients de Ginecologia: "
+                + prova.comptarEspecialitat("Ginecologia"));
+
+        System.out.println("Grau màxim de Ginecologia: "
+                + prova.grauMaximEspecialitat("Ginecologia"));
+
+        System.out.println("Pacients amb al·lèrgies: "
+                + prova.comptarPacientsAlergies());
+
+        System.out.println("Pacients amb diabetis gestacional: "
+                + prova.comptarDiabetisGestacional());
+
+        System.out.println("Pacients de Cardiologia amb més de 20 minuts: "
+                + prova.comptarCardiologiaMesMinuts(20));
+
+        // 5. treurePacientMesUrgent()
+        System.out.println("\n5.TREURE PACIENT MÉS URGENT");
+
+        Pacient urgent = prova.treurePacientMesUrgent();
+
+        if (urgent != null) {
+            System.out.println("Pacient eliminat: " + urgent);
+        }
+
+        System.out.println("Llista després d'eliminar-lo:");
+        System.out.println(prova);
+
+        // 6. GUARDAR I CARREGAR PACIENTS, SERIALITZACIÓ
+        System.out.println("\n6.GUARDAR I CARREGAR PACIENTS");
+
+        prova.guardarPacients("provaPacients.dat");
+
+        LlistaPacients provaCarrega = new LlistaPacients();
+
+        provaCarrega.carregarPacients("provaPacients.dat");
+
+        System.out.println("Llista recuperada del fitxer:");
+        System.out.println(provaCarrega);
+
+        // 7.CÀRREGA DES D'UN FITXER DE TEXT
+        System.out.println("\n7.CARREGAR PACIENTS DES DE TEXT");
+
+        LlistaPacients provaText = new LlistaPacients();
+
+        provaText.carregarPacientsText("pacients.txt");
+
+        System.out.println("Pacients carregats des del fitxer de text:");
+        System.out.println(provaText);
     }
 }
