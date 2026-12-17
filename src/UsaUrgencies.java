@@ -342,13 +342,16 @@ public class UsaUrgencies {
         } while (opcio != 0);
     }
 
+    
     private static void jocdeProves(LlistaPacients llista) {
+
         System.out.println("JOC DE PROVES:");
-        //Llista de pacients de prova
+
+        // Llista de pacients de prova
         LlistaPacients prova = new LlistaPacients();
 
         // 1. Mètode afegir()
-        System.out.println("\n1.AFEGIR PACIENTS");
+        System.out.println("\n1. AFEGIR PACIENTS");
 
         try {
             prova.afegir(new Ginecologia(1, "Anna", 30,
@@ -363,7 +366,7 @@ public class UsaUrgencies {
             prova.afegir(new Altres(4, "Maria", 25,
                     false, "Mal de cap"));
 
-            System.out.println("Pacients afegits .");
+            System.out.println("Pacients afegits correctament.");
 
         } catch (SalaPlena e) {
             System.out.println("Error: sala plena.");
@@ -371,8 +374,27 @@ public class UsaUrgencies {
 
         System.out.println(prova);
 
+        // 1.1. Provar d'omplir la llista fins a la capacitat màxima
+        System.out.println("\n1.1. PROVA SALA PLENA");
+
+        try {
+            for (int i = 5; i <= 30; i++) {
+                prova.afegir(new Altres(i, "Pacient" + i,
+                        25, false, "Prova"));
+            }
+
+            // Aquest pacient hauria de provocar l'excepció
+            prova.afegir(new Altres(31, "Pacient31",
+                    25, false, "Prova"));
+
+            System.out.println("No s'ha detectat la sala plena.");
+
+        } catch (SalaPlena e) {
+            System.out.println("Correcte: s'ha detectat la sala plena.");
+        }
+
         // 2. assignarGrauUrgencia()
-        System.out.println("\n2.ASSIGNAR GRAU D'URGÈNCIA");
+        System.out.println("\n2. ASSIGNAR GRAU D'URGÈNCIA");
 
         System.out.println("Pacient 1: "
                 + prova.assignarGrauUrgencia(1));
@@ -390,21 +412,25 @@ public class UsaUrgencies {
                 + prova.assignarGrauUrgencia(99));
 
         // 3. incrementarGrauUrgencia()
-        System.out.println("\n3.PROVA INCREMENTAR GRAU D'URGÈNCIA");
+        System.out.println("\n3. PROVA INCREMENTAR GRAU D'URGÈNCIA");
 
         prova.incrementarGrauUrgencia(1.0);
 
         System.out.println("Llista després d'incrementar 1 punt:");
         System.out.println(prova);
 
+        // Provar un increment negatiu
         try {
             prova.incrementarGrauUrgencia(-1);
+
+            System.out.println("No s'ha detectat l'increment negatiu.");
+
         } catch (IllegalArgumentException e) {
-            System.out.println("ERROR: No acceptaincrement negatiu.");
+            System.out.println("Correcte: no s'accepta un increment negatiu.");
         }
 
         // 4. CONSULTES
-        System.out.println("\n4.PROVA DE LES CONSULTES");
+        System.out.println("\n4. PROVA DE LES CONSULTES");
 
         System.out.println("Pacients de Ginecologia: "
                 + prova.comptarEspecialitat("Ginecologia"));
@@ -421,8 +447,12 @@ public class UsaUrgencies {
         System.out.println("Pacients de Cardiologia amb més de 20 minuts: "
                 + prova.comptarCardiologiaMesMinuts(20));
 
+        // Provar una especialitat sense pacients
+        System.out.println("Pacients d'una especialitat inexistent: "
+                + prova.comptarEspecialitat("Dermatologia"));
+
         // 5. treurePacientMesUrgent()
-        System.out.println("\n5.TREURE PACIENT MÉS URGENT");
+        System.out.println("\n5. TREURE PACIENT MÉS URGENT");
 
         Pacient urgent = prova.treurePacientMesUrgent();
 
@@ -433,8 +463,19 @@ public class UsaUrgencies {
         System.out.println("Llista després d'eliminar-lo:");
         System.out.println(prova);
 
+        // 5.1. Provar d'eliminar un pacient d'una llista buida
+        System.out.println("\n5.1. PROVA LLISTA BUIDA");
+
+        LlistaPacients buida = new LlistaPacients();
+
+        Pacient urgentBuit = buida.treurePacientMesUrgent();
+
+        if (urgentBuit == null) {
+            System.out.println("Correcte: no es pot eliminar cap pacient.");
+        }
+
         // 6. GUARDAR I CARREGAR PACIENTS, SERIALITZACIÓ
-        System.out.println("\n6.GUARDAR I CARREGAR PACIENTS");
+        System.out.println("\n6. GUARDAR I CARREGAR PACIENTS");
 
         prova.guardarPacients("provaPacients.dat");
 
@@ -445,8 +486,17 @@ public class UsaUrgencies {
         System.out.println("Llista recuperada del fitxer:");
         System.out.println(provaCarrega);
 
-        // 7.CÀRREGA DES D'UN FITXER DE TEXT
-        System.out.println("\n7.CARREGAR PACIENTS DES DE TEXT");
+        // 6.1. Provar de carregar un fitxer inexistent
+        System.out.println("\n6.1. PROVA FITXER INEXISTENT");
+
+        LlistaPacients provaError = new LlistaPacients();
+
+        provaError.carregarPacients("fitxerInexistent.dat");
+
+        System.out.println("Prova de càrrega de fitxer inexistent finalitzada.");
+
+        // 7. CÀRREGA DES D'UN FITXER DE TEXT
+        System.out.println("\n7. CARREGAR PACIENTS DES DE TEXT");
 
         LlistaPacients provaText = new LlistaPacients();
 
@@ -454,5 +504,15 @@ public class UsaUrgencies {
 
         System.out.println("Pacients carregats des del fitxer de text:");
         System.out.println(provaText);
+
+        // 7.1. Provar de carregar un fitxer de text inexistent
+        System.out.println("\n7.1. PROVA FITXER DE TEXT INEXISTENT");
+
+        LlistaPacients provaTextError = new LlistaPacients();
+
+        provaTextError.carregarPacientsText("textInexistent.txt");
+
+        System.out.println("Prova de càrrega de text inexistent finalitzada.");
     }
+
 }
